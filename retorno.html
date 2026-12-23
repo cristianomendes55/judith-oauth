@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Judith</title>
+<!--
+  Volta do login da ElevenLabs (redirect_uri do judith.json). Não guarda nem manda nada para lugar nenhum:
+  só repassa o que veio no endereço (code, state, iss ou error) para a Judith do celular, pelo link
+  br.devmaster.judith://oauth?..., e tira o código da barra de endereço. O código sozinho não serve:
+  a troca por token exige o verificador do PKCE, que nunca sai do celular.
+-->
+<style>
+body{font:17px/1.5 system-ui,sans-serif;max-width:30rem;margin:3rem auto;padding:0 1.25rem;color:#222;text-align:center}
+.botao{display:inline-block;margin:1rem 0;padding:.85em 1.5em;background:#222;color:#fff;border-radius:12px;text-decoration:none;font-weight:600}
+.sutil{color:#666;font-size:15px}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<h1 id="titulo">Voltando para a Judith…</h1>
+<p id="texto">Se a Judith não abrir sozinha, toque no botão.</p>
+<p><a id="voltar" class="botao" href="#">Voltar para a Judith</a></p>
+<p id="nota" class="sutil">Este link só funciona no celular onde você tocou em “Entrar com a ElevenLabs”.</p>
+<script>
+(function () {
+  var q = location.search.replace(/^\?/, "");
+  var titulo = document.getElementById("titulo");
+  var texto = document.getElementById("texto");
+  var botao = document.getElementById("voltar");
+  if (!/(^|&)(code|error)=/.test(q)) {
+    titulo.textContent = "Judith";
+    texto.textContent = "Esta página só é usada para terminar o login da ElevenLabs na Judith do celular.";
+    botao.hidden = true;
+    document.getElementById("nota").hidden = true;
+    return;
+  }
+  var link = "intent://oauth?" + q + "#Intent;scheme=br.devmaster.judith;package=br.devmaster.judith;end";
+  // o código não fica na barra de endereço nem no histórico
+  history.replaceState(null, "", location.pathname);
+  if (/(^|&)error=/.test(q)) texto.textContent = "A ElevenLabs não terminou o login. Volte para a Judith para ver o motivo.";
+  botao.href = link;
+  setTimeout(function () { location.href = link; }, 300);
+})();
+</script>
+</body>
+</html>
