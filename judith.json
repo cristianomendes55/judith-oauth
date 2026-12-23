@@ -6,6 +6,6 @@
   "grant_types": ["authorization_code", "refresh_token"],
   "response_types": ["code"],
   "token_endpoint_auth_method": "none",
-  "scope": "text_to_speech user_read",
+  "scope": "text_to_speech user_read flows",
   "software_id": "br.devmaster.judith"
 }
