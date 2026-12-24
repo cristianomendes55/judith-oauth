@@ -1,0 +1,10 @@
+{
+  "client_id": "https://cristianomendes55.github.io/judith-oauth/conectores.json",
+  "client_name": "Judith",
+  "client_uri": "https://cristianomendes55.github.io/judith-oauth/",
+  "redirect_uris": ["http://127.0.0.1:47125/retorno", "https://cristianomendes55.github.io/judith-oauth/retorno.html"],
+  "grant_types": ["authorization_code", "refresh_token"],
+  "response_types": ["code"],
+  "token_endpoint_auth_method": "none",
+  "software_id": "br.devmaster.judith.conectores"
+}
